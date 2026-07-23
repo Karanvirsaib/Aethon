@@ -30,6 +30,25 @@ This starter repo includes:
 6. Add task planning and agent execution.
 7. Add reusable workflow skills.
 
+## Agent/task system MVP
+
+The first implementation includes a local task store, a conservative checklist
+planner, an allowlisted tool registry, sequential task execution, approval
+checkpoints, failure recording, and a command-line interface.
+
+```powershell
+python -m pip install -e .
+aethon create "Summarize project notes; publish the summary"
+aethon list
+aethon run <task-id>
+aethon approve <task-id> <step-id>
+aethon run <task-id>
+```
+
+Steps containing risky action words pause for explicit approval. The default
+tool registry cannot execute shell commands or control applications; those
+capabilities must be deliberately registered by the host application.
+
 ## Repository structure
 
 ```text
@@ -38,6 +57,10 @@ Aethon/
 ├── ARCHITECTURE.md
 ├── SAFETY.md
 ├── TASK_AGENTS.md
+├── pyproject.toml
+├── src/
+│   └── aethon/
+├── tests/
 └── docs/
     └── BUILD_PLAN.md
 ```
